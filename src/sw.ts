@@ -21,8 +21,8 @@ self.addEventListener('push', (event: PushEvent) => {
       const body = data?.body ?? '';
       const options: NotificationOptions = {
         body,
-        icon: '/icons/icon-192.png',
-        badge: '/icons/icon-192.png',
+        icon: '/waiter/icons/icon-192.png',
+        badge: '/waiter/icons/icon-192.png',
         tag: data?.batchId ? `batch-${data.batchId}` : data?.orderId ? `order-${data.orderId}` : 'splitme-waiter',
         requireInteraction: false,
         silent: false,
@@ -38,7 +38,7 @@ self.addEventListener('push', (event: PushEvent) => {
       console.error('[SW] Error en push:', err);
       await self.registration.showNotification('Splitme Meseros', {
         body: 'Tienes una nueva notificación',
-        icon: '/icons/icon-192.png',
+        icon: '/waiter/icons/icon-192.png',
         tag: 'splitme-fallback',
       });
     }
@@ -57,7 +57,9 @@ self.addEventListener('notificationclick', (event: NotificationEvent) => {
   
   console.log('[SW] Notification click:', notificationData);
   
-  const url = notificationData?.url || '/';
+  const rawUrl = notificationData?.url || '/';
+  // La app vive en /waiter/: las URLs que manda el servidor push son relativas a la raíz
+  const url = rawUrl.startsWith('/waiter/') ? rawUrl : '/waiter' + (rawUrl.startsWith('/') ? rawUrl : '/' + rawUrl);
   
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {

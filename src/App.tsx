@@ -234,7 +234,7 @@ const App: React.FC = () => {
         }
       }
       // Limpiar URL params
-      window.history.replaceState({}, '', '/');
+      window.history.replaceState({}, '', '/waiter/');
       // Intentar navegar inmediatamente si tableMenuData está disponible
       if (tableMenuData) {
         console.log('[App] Navegando inmediatamente desde URL params');
