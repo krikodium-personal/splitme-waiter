@@ -7,6 +7,7 @@ import OrdersPage from './pages/OrdersPage';
 import { isPushSupported, syncPushSubscriptionToBackend } from './pushNotifications';
 import { registerNativePush } from './nativePush';
 import './skin.css';
+import logoHorizontal from './assets/gustati-logo-horizontal.svg';
 import type { Waiter } from './types';
 import { APP_VERSION } from './version';
 import { PushDiagnostics } from './components/PushDiagnostics';
@@ -601,18 +602,18 @@ const App: React.FC = () => {
             </div>
           </div>
         )}
+        {/* Footer dentro del área que scrollea: no tapa el contenido */}
+        {waiter && restaurant && (
+          <footer className="px-6 pt-6 pb-8 flex flex-col items-center gap-1.5">
+            <div className="flex items-center gap-2 text-gray-400 text-[11px]">
+              <span>Powered by</span>
+              <img src={logoHorizontal} alt="Gustati" className="h-5" />
+            </div>
+            <p className="text-[10px] text-slate-400">v {APP_VERSION}</p>
+          </footer>
+        )}
       </main>
       
-      {/* Footer con versión */}
-      {waiter && restaurant && (
-        <footer className="flex-shrink-0 px-6 py-3 bg-white border-t border-gray-100">
-          <div className="flex items-center justify-center">
-            <p className="text-[10px] text-slate-400 font-medium">
-              v {APP_VERSION}
-            </p>
-          </div>
-        </footer>
-      )}
     </div>
   );
 };
