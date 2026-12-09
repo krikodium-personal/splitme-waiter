@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.30] - 2026-12-09
+
+### Cambiado
+- Se quitó el selector «Ingresar como» del inicio de sesión: ya no se lista a los meseros sin haber iniciado sesión.
+
+
 ## [1.0.29] - 2026-12-09
 
 ### Cambiado
