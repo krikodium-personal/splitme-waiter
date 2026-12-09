@@ -155,7 +155,7 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
       <div className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-10">
-          <img src={logoGustati} alt="Gustati" className="h-12 mb-5" />
+          <img src={logoGustati} alt="Gustati" className="h-28 mb-5" />
           <p className="text-gray-500 text-xs font-medium uppercase tracking-widest">
             Acceso meseros
           </p>
