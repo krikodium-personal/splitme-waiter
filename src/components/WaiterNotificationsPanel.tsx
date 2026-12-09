@@ -13,6 +13,12 @@ interface WaiterNotificationsPanelProps {
   waiterId: string | null;
 }
 
+/** Las quitas de productos llegan como «Mesa N: se quitó «X» [de Y] del pedido (motivo). Avisa al comensal…». */
+function parseRemoval(message: string): { item: string; guest?: string; reason: string } | null {
+  const m = message.match(/^Mesa [^:]+: se quitó «(.+?)»(?: de (.+?))? del pedido \((.+)\)\./s);
+  return m ? { item: m[1], guest: m[2], reason: m[3] } : null;
+}
+
 export const WaiterNotificationsPanel: React.FC<WaiterNotificationsPanelProps> = ({ waiterId }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { notifications, unreadCount, markAsCompleted } = useWaiterNotifications({
@@ -102,8 +108,13 @@ export const WaiterNotificationsPanel: React.FC<WaiterNotificationsPanelProps> =
                                 : 'font-black text-slate-900'
                             }
                           >
-                            Mesa {notification.table_number}
+                            {parseRemoval(notification.message) ? 'Avisar a la mesa' : `Mesa ${notification.table_number}`}
                           </span>
+                          {parseRemoval(notification.message) && (
+                            <span className="bg-gray-100 text-slate-600 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                              Mesa {notification.table_number}
+                            </span>
+                          )}
                           {notification.status === 'pending' && (
                             <span className="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
                               Nueva
@@ -122,7 +133,15 @@ export const WaiterNotificationsPanel: React.FC<WaiterNotificationsPanelProps> =
                               : 'text-sm text-slate-600'
                           }
                         >
-                          {notification.message}
+                          {(() => {
+                            const r = parseRemoval(notification.message);
+                            if (!r) return notification.message;
+                            return (
+                              <>
+                                Se quitó «{r.item}»{r.guest ? ` de ${r.guest}` : ''} del pedido. Motivo: <strong className="font-black text-slate-900">{r.reason}</strong>
+                              </>
+                            );
+                          })()}
                         </p>
                         <p className="text-[10px] text-slate-400 mt-1">
                           {new Date(notification.created_at).toLocaleString('es-AR')}
