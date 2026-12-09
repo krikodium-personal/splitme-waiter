@@ -5,6 +5,7 @@ import { supabase } from './supabase';
 import LoginPage from './pages/LoginPage';
 import OrdersPage from './pages/OrdersPage';
 import { isPushSupported, syncPushSubscriptionToBackend } from './pushNotifications';
+import { registerNativePush } from './nativePush';
 import type { Waiter } from './types';
 import { APP_VERSION } from './version';
 import { PushDiagnostics } from './components/PushDiagnostics';
@@ -127,6 +128,11 @@ const App: React.FC = () => {
     });
     return () => subscription.unsubscribe();
   }, []);
+
+  // App nativa de iPhone: registrar el dispositivo para push (APNs) al iniciar sesión el mesero
+  useEffect(() => {
+    if (waiter?.id) registerNativePush(waiter.id).catch(() => {});
+  }, [waiter?.id]);
 
   // Re-sincronizar suscripción push al volver a la app (workaround iOS/Safari: endpoints pueden volverse inconsistentes)
   useEffect(() => {
