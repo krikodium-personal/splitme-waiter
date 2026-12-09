@@ -157,7 +157,7 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
             G
           </div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight text-center">
-            Gustati <span className="text-indigo-500">Meseros</span>
+            Gustati.app <span className="text-indigo-500">Meseros</span>
           </h1>
           <p className="text-gray-500 text-xs mt-2 font-medium uppercase tracking-widest">
             Acceso Meseros

@@ -1,6 +1,6 @@
 {
-  "name": "Gustati Meseros",
-  "short_name": "Gustati",
+  "name": "Gustati.app Meseros",
+  "short_name": "Gustati.app",
   "description": "App para meseros - pedidos y división de pago",
   "id": "/waiter/",
   "start_url": "/waiter/",

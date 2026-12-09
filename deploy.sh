@@ -1,7 +1,7 @@
 #!/bin/bash
 # Script para deploy en Vercel (requiere autenticación previa)
 
-echo "🚀 Desplegando Gustati Meseros en Vercel..."
+echo "🚀 Desplegando Gustati.app Meseros en Vercel..."
 echo ""
 
 # Verificar si hay token de Vercel

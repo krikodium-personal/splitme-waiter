@@ -1,7 +1,7 @@
 {
   "name": "splitme-push-service",
   "version": "1.0.0",
-  "description": "Microservicio para enviar push notifications de Gustati",
+  "description": "Microservicio para enviar push notifications de Gustati.app",
   "main": "server.js",
   "type": "module",
   "scripts": {
