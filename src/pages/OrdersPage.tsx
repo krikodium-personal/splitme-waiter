@@ -758,9 +758,9 @@ const OrderDetailContent: React.FC<{
   const diferenciaSaldar = totalAmount - paidByGuests;
 
   return (
-    <div className="space-y-6 min-w-0 w-full">
+    <div className="min-w-0 w-full">
       {/* 1. Header separado: Total acumulado + Diferencia a saldar + N envíos + Cerrar mesa */}
-      <div className="px-6 py-5 bg-white rounded-2xl border border-indigo-500 shadow-sm">
+      <div className="-mx-8 -mt-8 mb-6 px-8 py-5 bg-white border-b border-indigo-500 shadow-sm">
         <div className="flex flex-wrap justify-between items-center gap-4">
           <div>
             <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-0.5">Total acumulado</p>
@@ -798,6 +798,7 @@ const OrderDetailContent: React.FC<{
         </div>
       </div>
 
+      <div className="max-w-xl space-y-6">
       {/* 2. Cards de envíos (BatchCards) — fuera de cualquier card contenedora */}
       {batches.length > 0 ? (
         <div className="space-y-3">
@@ -901,6 +902,7 @@ const OrderDetailContent: React.FC<{
           </div>
         );
       })()}
+      </div>
     </div>
   );
 };
