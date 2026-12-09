@@ -258,7 +258,7 @@ export const PushDiagnostics: React.FC<{ waiterId?: string }> = ({ waiterId }) =
       if (newSubscription) {
         setSubscription(newSubscription);
         await runDiagnostics(); // Re-ejecutar diagnósticos
-        alert('✅ Suscripción push registrada exitosamente!\n\nLa suscripción se ha creado correctamente. Si VITE_PUSH_SUBSCRIPTION_URL está configurada, también se envió al backend.');
+        alert('✅ Notificaciones activadas en este dispositivo.\n\nRecibirás un aviso cuando haya novedades en tus mesas, aunque la app esté cerrada.');
       } else {
         alert('❌ No se pudo registrar la suscripción. Revisa los diagnósticos arriba.');
       }
