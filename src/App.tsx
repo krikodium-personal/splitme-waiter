@@ -418,12 +418,12 @@ const App: React.FC = () => {
         {/* Menú de mesas asignadas - siempre visible después del header */}
         {tableMenuData && tableMenuData.allTablesWithStatus.length > 0 && (
           <div className="bg-gray-50 border-b border-gray-100 shadow-sm">
-            <div className="px-8 pb-4 pt-2">
+            <div className="px-4 pb-1 pt-2">
               <div
                 ref={tableMenuData.tableStripRef}
                 role="region"
                 aria-label="Mesas asignadas — arrastrar para ver más"
-                className={`overflow-x-auto overflow-y-hidden pb-3 -mx-1 flex flex-nowrap gap-3 px-1 select-none touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden ${tableMenuData.isDraggingStrip ? 'cursor-grabbing' : 'cursor-grab'}`}
+                className={`overflow-x-auto overflow-y-hidden pb-2 -mx-1 flex flex-nowrap gap-2 px-1 select-none touch-pan-x overscroll-x-contain [&::-webkit-scrollbar]:hidden ${tableMenuData.isDraggingStrip ? 'cursor-grabbing' : 'cursor-grab'}`}
                 style={{ 
                   WebkitOverflowScrolling: 'touch', 
                   scrollbarWidth: 'none',
@@ -476,10 +476,10 @@ const App: React.FC = () => {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: 6,
-                        padding: '14px 20px',
-                        minWidth: 110,
-                        borderRadius: 16,
+                        gap: 2,
+                        padding: '7px 12px',
+                        minWidth: 72,
+                        borderRadius: 12,
                         border: `2px solid ${btnBorder}`,
                         background: btnBg,
                         cursor: canSelect ? 'pointer' : 'default',
@@ -487,13 +487,13 @@ const App: React.FC = () => {
                       }}
                       className={blinkingTableIds.has(tableInfo.tableId) ? 'animate-pulse' : ''}
                     >
-                      <span style={{ fontSize: 24, fontWeight: 800, lineHeight: 1 }}>{displayNumber}</span>
-                      <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.1em', opacity: isSelected ? 0.95 : 0.85 }}>MESA</span>
+                      <span style={{ fontSize: 18, fontWeight: 800, lineHeight: 1 }}>{displayNumber}</span>
+                      <span style={{ fontSize: 8, fontWeight: 800, letterSpacing: '0.1em', opacity: isSelected ? 0.95 : 0.85 }}>MESA</span>
                       <span
                         style={{
-                          padding: '4px 10px',
-                          borderRadius: 8,
-                          fontSize: 10,
+                          padding: '1px 7px',
+                          borderRadius: 6,
+                          fontSize: 9,
                           fontWeight: 800,
                           letterSpacing: '0.05em',
                           background: badgeBg,
