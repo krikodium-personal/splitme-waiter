@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node pack-cf.mjs waiter",
     "lint": "eslint .",
     "preview": "vite preview",
     "version:patch": "node scripts/version.js patch",
@@ -13,7 +13,7 @@
     "version:major": "node scripts/version.js major",
     "deploy": "bash scripts/deploy.sh",
     "deploy:with-message": "bash scripts/deploy.sh",
-    "build:native": "tsc -b && vite build --mode native && cap sync ios",
+    "build:native": "tsc -b && vite build --mode native --outDir dist-native --emptyOutDir && cap sync ios",
     "ios": "npm run build:native && cap open ios"
   },
   "dependencies": {
