@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabase';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, Loader2, AlertCircle, ShieldCheck, Eye, EyeOff, ChevronDown, User } from 'lucide-react';
+import logoGustati from '../assets/gustati-logo.svg';
+import '../skin.css';
 import { APP_VERSION } from '../version';
 
 interface WaiterOption {
@@ -149,18 +151,13 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="gskin min-h-screen bg-gray-50 flex flex-col">
       <div className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-10">
-          <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-black text-3xl shadow-lg mb-6">
-            G
-          </div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight text-center">
-            Gustati.app <span className="text-indigo-500">Meseros</span>
-          </h1>
-          <p className="text-gray-500 text-xs mt-2 font-medium uppercase tracking-widest">
-            Acceso Meseros
+          <img src={logoGustati} alt="Gustati" className="h-12 mb-5" />
+          <p className="text-gray-500 text-xs font-medium uppercase tracking-widest">
+            Acceso meseros
           </p>
         </div>
 
