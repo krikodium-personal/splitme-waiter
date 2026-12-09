@@ -156,12 +156,10 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
         <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-10">
           <img src={logoGustati} alt="Gustati" className="h-28 mb-5" />
-          <p className="text-gray-500 text-xs font-medium uppercase tracking-widest">
-            Acceso meseros
-          </p>
         </div>
 
         <div className="bg-white border border-gray-100 p-8 rounded-3xl shadow-sm">
+          <h1 className="text-xl font-medium text-slate-900 mb-6">Acceso meseros</h1>
           {waiterOptions.length > 0 && (
             <div className="mb-6">
               <label className="text-[10px] font-black uppercase text-gray-500 tracking-widest ml-1 block mb-2">
