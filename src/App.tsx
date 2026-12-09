@@ -314,8 +314,8 @@ const App: React.FC = () => {
     <div className="gskin flex flex-col h-screen bg-gray-50 overflow-hidden">
       {/* Header y menú fijos en la parte superior */}
       <div className="flex-shrink-0 bg-white relative">
-        <header className="border-b border-gray-100 px-6 py-4 flex items-center justify-between shadow-sm bg-white relative z-30">
-          <div className="flex items-center gap-3">
+        <header className="border-b border-gray-100 px-4 py-4 flex items-center justify-between gap-2 shadow-sm bg-white relative z-30">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center overflow-hidden">
               {waiter.profile_photo_url ? (
                 <img src={waiter.profile_photo_url} alt={waiter.nickname} className="w-full h-full object-cover" />
@@ -323,9 +323,9 @@ const App: React.FC = () => {
                 <span className="text-indigo-600 font-black text-sm">{waiter.nickname?.[0] || '?'}</span>
               )}
             </div>
-            <div>
-              <p className="text-sm font-black text-slate-900">{waiter.nickname || waiter.full_name}</p>
-              <p className="text-[10px] text-slate-500 font-medium">{restaurant.name}</p>
+            <div className="min-w-0">
+              <p className="text-sm font-black text-slate-900 truncate">{waiter.nickname || waiter.full_name}</p>
+              <p className="text-[10px] text-slate-500 font-medium truncate">{restaurant.name}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

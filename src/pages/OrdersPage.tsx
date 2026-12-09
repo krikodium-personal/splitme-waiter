@@ -771,7 +771,17 @@ const OrderDetailContent: React.FC<{
   const paidByGuests = (order.order_guests || [])
     .filter((g: any) => g.paid === true)
     .reduce((sum: number, g: any) => sum + (Number(g.individual_amount) || 0), 0);
-  const diferenciaSaldar = totalAmount - paidByGuests;
+  // Lo que se cobra ahora = lo ya servido (con el descuento por monto de cuenta); lo enviado que todavía no se sirvió
+  // no se cobra hasta que llegue a la mesa. Mismo cálculo que el panel de administración.
+  const servedGross = (order.order_batches || [])
+    .filter((b: any) => b.status === 'SERVIDO')
+    .flatMap((b: any) => b.order_items || [])
+    .filter((it: any) => it.status !== 'cancelado')
+    .reduce((sum: number, it: any) => sum + (Number(it.unit_price) || 0) * (Number(it.quantity) || 1), 0);
+  const servedPayable = Math.min(totalAmount, Math.round(servedGross * (1 - (Number(order.discount_percent) || 0) / 100)));
+  const unservedAmount = Math.max(0, totalAmount - servedPayable);
+  const rawDiferencia = servedPayable - paidByGuests;
+  const diferenciaSaldar = Math.abs(rawDiferencia) <= Math.max(1, totalAmount * 0.005) ? 0 : rawDiferencia;
 
   return (
     <div className="min-w-0 w-full">
@@ -787,6 +797,11 @@ const OrderDetailContent: React.FC<{
             {totalAmount > 0 && (
               <p className={`text-xl font-black tracking-tighter ${diferenciaSaldar > 0 ? 'text-red-600' : 'text-emerald-600'}`}>
                 ${Math.max(0, diferenciaSaldar).toLocaleString('es-CL')}
+              </p>
+            )}
+            {unservedAmount > 0 && (
+              <p className="mt-1 text-[10px] font-bold text-gray-500">
+                Sin servir (no se cobra todavía): ${unservedAmount.toLocaleString('es-CL')}
               </p>
             )}
           </div>
