@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import OrdersPage from './pages/OrdersPage';
 import { isPushSupported, syncPushSubscriptionToBackend } from './pushNotifications';
 import { registerNativePush } from './nativePush';
+import './skin.css';
 import type { Waiter } from './types';
 import { APP_VERSION } from './version';
 import { PushDiagnostics } from './components/PushDiagnostics';
@@ -291,7 +292,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50 overflow-hidden">
+    <div className="gskin flex flex-col h-screen bg-gray-50 overflow-hidden">
       {/* Header y menú fijos en la parte superior */}
       <div className="flex-shrink-0 bg-white relative">
         <header className="border-b border-gray-100 px-6 py-4 flex items-center justify-between shadow-sm bg-white relative z-30">
@@ -441,7 +442,7 @@ const App: React.FC = () => {
                   const displayNumber = num != null ? String(num) : String(index + 1);
                   const displayStatus = (tableInfo.status && String(tableInfo.status).trim()) || 'LIBRE';
                   const isLibre = (tableInfo.status && String(tableInfo.status).trim().toLowerCase()) === 'libre';
-                  const blue = '#2563eb';
+                  const blue = '#c2561a';
                   // Paleta: combinación CLARA = mesa no seleccionada (fondo blanco, borde y texto azul)
                   //         combinación AZUL = mesa seleccionada (fondo azul, texto blanco)
                   //         LIBRE (sin acción) = stroke gris. OCUPADA (con acción) = stroke azul

@@ -719,7 +719,7 @@ const OrderDetailContent: React.FC<{
               <p className="text-[9px] font-black text-indigo-100 uppercase tracking-widest mt-2 mb-0.5">Diferencia a saldar</p>
             )}
             {totalAmount > 0 && (
-              <p className={`text-xl font-black tracking-tighter ${diferenciaSaldar > 0 ? 'text-red-400' : 'text-white/90'}`}>
+              <p className={`text-xl font-black tracking-tighter ${diferenciaSaldar > 0 ? 'text-white underline decoration-white/50 underline-offset-4' : 'text-white/90'}`}>
                 ${Math.max(0, diferenciaSaldar).toLocaleString('es-CL')}
               </p>
             )}
