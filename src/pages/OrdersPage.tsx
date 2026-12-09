@@ -139,7 +139,7 @@ const BatchCard: React.FC<{
             localStorage.setItem('newBatches', JSON.stringify(updated));
           }
         }}
-        className={`px-5 py-3.5 cursor-pointer transition-colors border-b ${
+        className={`px-4 py-3.5 cursor-pointer transition-colors border-b ${
           isExpanded ? 'bg-indigo-50/30 border-gray-100' : 'bg-gray-50/80 border-transparent'
         } hover:bg-indigo-50/50`}
       >
@@ -232,7 +232,7 @@ const BatchCard: React.FC<{
       </div>
 
       <div className={`transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-        <div className="px-5 pb-5 pt-3 space-y-2">
+        <div className="px-4 pb-4 pt-3 space-y-2">
           {sortedItems.map((item: any) => {
             const menuItem = Array.isArray(item.menu_items) ? item.menu_items[0] : item.menu_items;
             const itemName = menuItem?.name || 'Cargando...';
@@ -318,7 +318,7 @@ const BatchCard: React.FC<{
                             ? (cancel.reason_code === 'otro' ? cancel.reason_text : REMOVAL_REASON_LABELS[cancel.reason_code] ?? cancel.reason_code)
                             : 'Cancelado por el local'}
                         </p>
-                        <p className="text-[11px] font-bold text-red-700 mt-0.5">
+                        <p className="text-[11px] font-bold text-red-700 mt-0.5 whitespace-nowrap">
                           Descontado del total: −${Number(cancel?.amount ?? subtotal).toLocaleString('es-CL')}
                         </p>
                       </div>
@@ -776,7 +776,7 @@ const OrderDetailContent: React.FC<{
   return (
     <div className="min-w-0 w-full">
       {/* 1. Header separado: Total acumulado + Diferencia a saldar + N envíos + Cerrar mesa */}
-      <div className="-mx-8 -mt-8 mb-6 px-8 py-5 bg-white border-b border-indigo-500 shadow-sm">
+      <div className="-mx-2.5 -mt-5 mb-5 px-5 py-5 bg-white border-b border-indigo-500 shadow-sm">
         <div className="flex flex-wrap justify-between items-center gap-4">
           <div>
             <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-0.5">Total acumulado</p>
@@ -1747,7 +1747,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
   }
 
   return (
-    <div className="p-8">
+    <div className="px-2.5 py-5">
       <div className="space-y-10 animate-in fade-in duration-700 pb-20">
 
       {errorMsg && (
