@@ -150,7 +150,7 @@ export const WaiterNotificationsPanel: React.FC<WaiterNotificationsPanelProps> =
                     </div>
 
                     {notification.status === 'pending' && (
-                      <div className="flex gap-2 mt-3">
+                      <div className="flex justify-end gap-2 mt-3">
                         <button
                           onClick={() => markAsCompleted(notification.id)}
                           className="text-[10px] px-3 py-1.5 bg-green-500 text-white rounded-lg hover:bg-green-600 font-bold"
