@@ -710,22 +710,22 @@ const OrderDetailContent: React.FC<{
   return (
     <div className="space-y-6 min-w-0 w-full">
       {/* 1. Header separado: Total acumulado + Diferencia a saldar + N envíos + Cerrar mesa */}
-      <div className="px-6 py-5 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl border border-indigo-400 shadow-lg">
+      <div className="px-6 py-5 bg-white rounded-2xl border border-indigo-500 shadow-sm">
         <div className="flex flex-wrap justify-between items-center gap-4">
           <div>
-            <p className="text-[9px] font-black text-indigo-100 uppercase tracking-widest mb-0.5">Total acumulado</p>
-            <p className="text-2xl font-black text-white tracking-tighter">${Number(order.total_amount).toLocaleString('es-CL')}</p>
+            <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-0.5">Total acumulado</p>
+            <p className="text-2xl font-black text-slate-900 tracking-tighter">${Number(order.total_amount).toLocaleString('es-CL')}</p>
             {totalAmount > 0 && (
-              <p className="text-[9px] font-black text-indigo-100 uppercase tracking-widest mt-2 mb-0.5">Diferencia a saldar</p>
+              <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mt-2 mb-0.5">Diferencia a saldar</p>
             )}
             {totalAmount > 0 && (
-              <p className={`text-xl font-black tracking-tighter ${diferenciaSaldar > 0 ? 'text-white underline decoration-white/50 underline-offset-4' : 'text-white/90'}`}>
+              <p className={`text-xl font-black tracking-tighter ${diferenciaSaldar > 0 ? 'text-red-600' : 'text-emerald-600'}`}>
                 ${Math.max(0, diferenciaSaldar).toLocaleString('es-CL')}
               </p>
             )}
           </div>
           <div className="flex items-center gap-3">
-            <span className="px-4 py-1.5 bg-white/20 backdrop-blur-sm text-white rounded-full text-[9px] font-black uppercase tracking-widest border border-white/30">
+            <span className="px-4 py-1.5 bg-indigo-50 text-indigo-700 rounded-full text-[9px] font-black uppercase tracking-widest border border-indigo-200">
               {batches.length > 0 ? `${batches.length} ${batches.length === 1 ? 'Envío' : 'Envíos'}` : '0 Envíos'}
             </span>
             {status.isMesaListaParaCerrar && (
