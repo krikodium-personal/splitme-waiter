@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Bell, LogOut, Loader2, BellRing, X } from 'lucide-react';
 import { supabase } from './supabase';
@@ -37,6 +37,24 @@ const App: React.FC = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotificationsPanel, setShowNotificationsPanel] = useState(false);
   const [showPushDiagnostics, setShowPushDiagnostics] = useState(false);
+  // Push listo = el dispositivo lo soporta, el permiso está concedido y hay una suscripción activa
+  const [pushReady, setPushReady] = useState(false);
+  const checkPushReady = useCallback(async () => {
+    try {
+      if (!isPushSupported() || Notification.permission !== 'granted') { setPushReady(false); return; }
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = reg ? await reg.pushManager.getSubscription() : null;
+      setPushReady(!!sub);
+    } catch { setPushReady(false); }
+  }, []);
+  useEffect(() => {
+    checkPushReady();
+    const onVisible = () => { if (document.visibilityState === 'visible') checkPushReady(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [checkPushReady]);
+  // Al cerrar el panel de diagnóstico (donde se registra el push) se vuelve a evaluar
+  useEffect(() => { if (!showPushDiagnostics) checkPushReady(); }, [showPushDiagnostics, checkPushReady]);
   const [blinkingTableIds, setBlinkingTableIds] = useState<Set<string>>(new Set());
   const [tableMenuData, setTableMenuData] = useState<{
     allTablesWithStatus: Array<{
@@ -314,8 +332,8 @@ const App: React.FC = () => {
             {isPushSupported() && (
               <button
                 onClick={() => setShowPushDiagnostics(!showPushDiagnostics)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase tracking-wider hover:bg-indigo-100"
-                title="Diagnóstico de push notifications"
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider ${pushReady ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}`}
+                title={pushReady ? 'Push activadas en este dispositivo' : 'Diagnóstico de push notifications'}
               >
                 <BellRing size={14} />
                 Push
