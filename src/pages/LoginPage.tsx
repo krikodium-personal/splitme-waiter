@@ -9,7 +9,6 @@ interface WaiterOption {
   full_name: string;
   nickname: string;
   email: string | null;
-  password: string | null;
   restaurant_id: string;
   restaurant_name: string;
   table_numbers: number[];
@@ -30,7 +29,7 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
     const fetchWaiterOptions = async () => {
       const { data: waitersData, error: waitersError } = await supabase
         .from('waiters')
-        .select('id, full_name, nickname, email, password, restaurant_id')
+        .select('id, full_name, nickname, email, restaurant_id')
         .order('full_name');
 
       if (waitersError) {
@@ -61,12 +60,11 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
       });
 
       setWaiterOptions(
-        waitersData.map((w: { id: string; full_name: string; nickname: string; email: string | null; password: string | null; restaurant_id: string }) => ({
+        waitersData.map((w: { id: string; full_name: string; nickname: string; email: string | null; restaurant_id: string }) => ({
           id: w.id,
           full_name: w.full_name,
           nickname: w.nickname,
           email: w.email,
-          password: w.password,
           restaurant_id: w.restaurant_id,
           restaurant_name: restaurantMap.get(w.restaurant_id) || '—',
           table_numbers: tablesByWaiter.get(w.id) || [],
@@ -80,7 +78,7 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
     setSelectedWaiterId(opt.id);
     setDropdownOpen(false);
     if (opt.email) setEmail(opt.email);
-    setPassword(opt.password || '');
+    setPassword('');
   };
 
   const handleLogin = async (e: React.FormEvent) => {

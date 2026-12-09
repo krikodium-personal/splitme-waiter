@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.29] - 2026-12-09
+
+### Cambiado
+- El selector de meseros del inicio de sesión ya no rellena la contraseña: se escribe siempre.
+
+
 ## [1.0.28] - 2026-12-09
 
 ### Corregido
