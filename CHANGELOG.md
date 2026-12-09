@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.28] - 2026-12-09
+
+### Corregido
+- Los pagos de los comensales (efectivo y transferencia) ahora se ven en la app de meseros: monto, método y estado.
+- «Marcar pagado» confirma el cobro y, con el saldo en $0, aparece «Cerrar mesa».
+
+
 ## [1.0.27] - 2026-03-17
 
 ### Agregado

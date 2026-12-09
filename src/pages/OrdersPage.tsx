@@ -1013,6 +1013,9 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
       }, () => {
         fetchActiveOrders();
       })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'order_guest_charges' }, () => {
+        fetchActiveOrders();
+      })
       .on('postgres_changes', { 
         event: '*', 
         schema: 'public', 
@@ -1251,6 +1254,14 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
         }
       }
 
+      // Cargos de pago de los comensales (modelo actual de la app de comensales). Solo en órdenes vivas, no en archivo.
+      let chargesData: any[] = [];
+      if (orderIds.length > 0 && guestsTable === 'order_guests') {
+        const { data: charges, error: chargesError } = await supabase.rpc('waiter_order_charges', { p_order_ids: orderIds });
+        if (chargesError) console.warn('No se pudieron cargar los cargos de pago:', chargesError.message);
+        else chargesData = charges || [];
+      }
+
       // Obtener payments para cada orden
       let paymentsData: any[] = [];
       if (orderIds.length > 0) {
@@ -1288,9 +1299,17 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
         // Combinar guests con sus payments
         const guestsWithPayments = orderGuests.map(guest => {
           const guestPayment = orderPayments.find(p => p.guest_id === guest.id);
+          // Si el comensal tiene cargos, su monto, método y estado de pago salen de ellos
+          const charges = chargesData.filter(c => c.guest_id === guest.id && ['pending', 'paid'].includes(c.status));
+          if (charges.length === 0) return { ...guest, payment: guestPayment || null };
+          const latest = [...charges].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
           return {
             ...guest,
-            payment: guestPayment || null
+            individual_amount: charges.reduce((sum, c) => sum + (Number(c.amount) || 0), 0),
+            paid: charges.every(c => c.status === 'paid'),
+            payment_method: latest.payment_method || guest.payment_method,
+            payment: guestPayment || null,
+            charges
           };
         });
 
@@ -1397,6 +1416,19 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
     setMarkingGuestAsPaid(guestId);
 
     try {
+      // Comensales con cargos de pago: se confirman los cargos (efectivo / transferencia)
+      const guestRow = orders.flatMap((o: any) => o.order_guests || []).find((g: any) => g.id === guestId);
+      if (guestRow?.charges?.length) {
+        const { error: chargeError } = await supabase.rpc('waiter_mark_guest_paid', { p_guest_id: guestId });
+        if (chargeError) {
+          setMarkingGuestAsPaid(null);
+          alert('Error al marcar como pagado: ' + chargeError.message);
+          return;
+        }
+        await fetchActiveOrders();
+        return;
+      }
+
       // Intentar primero con función RPC (bypassa RLS)
       const { error: rpcError } = await supabase.rpc('mark_guest_as_paid', {
         guest_id: guestId
