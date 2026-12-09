@@ -17,7 +17,7 @@ self.addEventListener('push', (event: PushEvent) => {
       } catch {
         data = undefined;
       }
-      const title = data?.title ?? 'Splitme Meseros';
+      const title = data?.title ?? 'Gustati Meseros';
       const body = data?.body ?? '';
       const options: NotificationOptions = {
         body,
@@ -36,7 +36,7 @@ self.addEventListener('push', (event: PushEvent) => {
       await self.registration.showNotification(title, options);
     } catch (err) {
       console.error('[SW] Error en push:', err);
-      await self.registration.showNotification('Splitme Meseros', {
+      await self.registration.showNotification('Gustati Meseros', {
         body: 'Tienes una nueva notificación',
         icon: '/waiter/icons/icon-192.png',
         tag: 'splitme-fallback',

@@ -154,10 +154,10 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
         <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-10">
           <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-black text-3xl shadow-lg mb-6">
-            S
+            G
           </div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight text-center">
-            Splitme <span className="text-indigo-500">Meseros</span>
+            Gustati <span className="text-indigo-500">Meseros</span>
           </h1>
           <p className="text-gray-500 text-xs mt-2 font-medium uppercase tracking-widest">
             Acceso Meseros
