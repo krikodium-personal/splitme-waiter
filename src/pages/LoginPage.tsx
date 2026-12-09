@@ -79,20 +79,33 @@ const LoginPage: React.FC<{ onLoginSuccess: (waiter: any, restaurant: any) => vo
   const handleSelectWaiter = (opt: WaiterOption) => {
     setSelectedWaiterId(opt.id);
     setDropdownOpen(false);
+    setError(null);
     if (opt.email) setEmail(opt.email);
     setPassword(opt.password || '');
+    // Demos: con email y contraseña guardados se entra directo
+    if (opt.email && opt.password) {
+      void doLogin(opt.email, opt.password);
+    } else if (opt.email) {
+      setError('Este mesero no tiene contraseña guardada: cárgala en el panel (Meseros) o escríbela acá.');
+    } else {
+      setError('Este mesero no tiene email de acceso: cárgalo en el panel (Meseros).');
+    }
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    void doLogin(email, password);
+  };
+
+  const doLogin = async (emailInput: string, passwordInput: string) => {
     setLoading(true);
     setError(null);
 
     try {
-      const emailNormalized = email.trim().toLowerCase();
+      const emailNormalized = emailInput.trim().toLowerCase();
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email: emailNormalized,
-        password,
+        password: passwordInput,
       });
 
       if (authError) {
