@@ -5,9 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', 'VITE_');
+  const native = mode === 'native';
+  const env = loadEnv(native ? 'production' : mode, '.', 'VITE_');
   return {
-    base: '/waiter/',
+    base: native ? './' : '/waiter/',
     server: {
       port: 3000,
       host: '0.0.0.0',
@@ -16,12 +17,13 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
-      VitePWA({
+      // En la app nativa no hay service worker: el push va por el sistema (APNs/FCM)
+      ...(native ? [] : [VitePWA({
         strategies: 'injectManifest',
         srcDir: 'src',
         filename: 'sw.ts',
         registerType: 'autoUpdate',
-      }),
+      })]),
     ],
     define: {
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(env.VITE_SUPABASE_URL),

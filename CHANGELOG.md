@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0] - 2026-12-09
+
+### Agregado
+- 
+
+### Cambiado
+- 
+
+### Corregido
+- 
+
+
 ## [1.0.30] - 2026-12-09
 
 ### Cambiado
