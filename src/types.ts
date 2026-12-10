@@ -1,6 +1,6 @@
 export interface Waiter {
   id: string;
-  restaurant_id: string;
+  branch_id: string;
   full_name: string;
   nickname: string;
   profile_photo_url: string;

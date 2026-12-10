@@ -1059,7 +1059,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
         event: 'INSERT', 
         schema: 'public', 
         table: 'orders',
-        filter: restaurantId ? `restaurant_id=eq.${restaurantId}` : undefined
+        filter: restaurantId ? `branch_id=eq.${restaurantId}` : undefined
       }, (payload) => {
         setExpandedOrderId(payload.new.id);
         fetchActiveOrders();
@@ -1092,7 +1092,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
         event: 'UPDATE', 
         schema: 'public', 
         table: 'orders',
-        filter: restaurantId ? `restaurant_id=eq.${restaurantId}` : undefined
+        filter: restaurantId ? `branch_id=eq.${restaurantId}` : undefined
       }, () => {
         fetchActiveOrders();
       })
@@ -1202,7 +1202,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
       const query = supabase
         .from(ordersTable)
         .select('*')
-        .eq('restaurant_id', restaurantId)
+        .eq('branch_id', restaurantId)
         .or('status.eq.ABIERTO,status.eq.SOLICITADO,status.eq.Pagado,status.eq.CERRADO');
 
       const { data: ordersData, error: ordersError } = await query;
@@ -1583,7 +1583,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ restaurant, waiterTableIds, onN
       // Usar la nueva función RPC para cerrar la orden
       const { data: rpcResult, error: rpcError } = await supabase.rpc('close_order_as_cerrado', {
         order_id: order.id,
-        restaurant_id_param: restaurantId
+        branch_id_param: restaurantId
       });
 
       if (rpcError) {

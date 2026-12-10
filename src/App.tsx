@@ -123,15 +123,15 @@ const App: React.FC = () => {
       if (session?.user) {
         const { data: w } = await supabase
           .from('waiters')
-          .select('id, restaurant_id, full_name, nickname, profile_photo_url')
+          .select('id, branch_id, full_name, nickname, profile_photo_url')
           .eq('user_id', session.user.id)
           .maybeSingle();
         if (w) {
           setWaiter(w);
           const { data: r } = await supabase
-            .from('restaurants')
+            .from('branches')
             .select('id, name')
-            .eq('id', w.restaurant_id)
+            .eq('id', w.branch_id)
             .single();
           if (r) setRestaurant(r);
         }
